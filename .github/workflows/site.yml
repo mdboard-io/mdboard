@@ -1,0 +1,47 @@
+name: site
+on:
+  push:
+    branches: [upstream, nightly, stable]
+    paths: ["web/mdboard-site/**"]
+  pull_request:
+    paths: ["web/mdboard-site/**"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/mdboard-site/package-lock.json
+      - run: npm ci
+        working-directory: web/mdboard-site
+      - name: Site unit tests
+        run: npm test
+        working-directory: web/mdboard-site
+      - run: npm run build
+        working-directory: web/mdboard-site
+        env:
+          PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_placeholder
+          CLERK_SECRET_KEY: sk_test_placeholder
+      - name: Astro type check
+        run: npm run check
+        working-directory: web/mdboard-site
+      - name: Offerings data check
+        run: npm run offerings:check
+        working-directory: web/mdboard-site
+      - name: Route and link check
+        run: node scripts-check.mjs
+        working-directory: web/mdboard-site
+      - name: Module-only build (Docker build context)
+        run: |
+          tmp="$(mktemp -d)"
+          cp -R . "$tmp/site"
+          rm -rf "$tmp/site/node_modules" "$tmp/site/dist" "$tmp/site/.astro"
+          cd "$tmp/site"
+          npm ci
+          npm run build
+        working-directory: web/mdboard-site

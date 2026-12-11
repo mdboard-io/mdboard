@@ -1,0 +1,12 @@
+[actors.owner]
+kind = "human"
+display_name = "Owner"
+role = "maintainer"
+email = "owner@example.com"
+
+[actors.agent]
+kind = "agent"
+display_name = "Coding agent"
+git_emails = ["no-replay@example.com"]
+git_names = ["agent"]
+

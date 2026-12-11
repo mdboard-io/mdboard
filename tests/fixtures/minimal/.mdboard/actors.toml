@@ -1,0 +1,14 @@
+[actors.owner]
+kind = "human"
+display_name = "Owner"
+role = "maintainer"
+email = "owner@example.com"
+
+[actors.member]
+kind = "human"
+display_name = "Product member"
+role = "reviewer"
+
+[actors.agent]
+kind = "agent"
+display_name = "Coding agent"

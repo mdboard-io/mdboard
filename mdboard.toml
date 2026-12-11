@@ -1,0 +1,52 @@
+mdboard = "0.2027.80"
+schema = 3
+
+[approval]
+mode = "chat"
+
+[auto_audit]
+fix_card_cap = 20
+
+[board]
+attachments = "attachments"
+cards = "cards"
+events = "events"
+meetings = "meetings"
+orders = "orders"
+reports = "reports"
+reviews = "reviews"
+roadmap_override = "roadmap-override.md"
+root = ".mdboard"
+upstream = "upstream.md"
+votes = "votes"
+
+[costs]
+eur_per_million_tokens = 0.0054
+subscription = "DeepSeek On-Demand Top Up"
+
+[git]
+nightly = "nightly"
+remote = "origin"
+stable = "stable"
+upstream = "upstream"
+
+[guardian]
+email = "contact@mdboard.io"
+name = "Karo Pinnecke"
+organisation = ""
+
+[limits]
+roadmap = 500
+
+[meetings]
+consortium = "weekly"
+release = "biweekly"
+
+[review]
+four_eyes = false
+
+[stakeholders]
+max_seats = 5
+quorum_seats = 3
+seat_term_days = 365
+seat_warning_days = 90
